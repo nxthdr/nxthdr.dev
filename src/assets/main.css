@@ -734,9 +734,9 @@ th {
 .brand-mark {
   width: 30px;
   height: 30px;
-  border-radius: 50%;
-  background: var(--color-heading);
-  color: var(--color-bg);
+  border-radius: 8px;
+  background: var(--color-accent);
+  color: #FFFFFF;
   display: flex;
   align-items: center;
   justify-content: center;

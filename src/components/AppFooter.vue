@@ -12,6 +12,7 @@
             <h3 class="footer-section-title">Platform</h3>
             <router-link to="/docs/measurements" class="footer-link">Measurements</router-link>
             <router-link to="/docs/datasets" class="footer-link">Datasets</router-link>
+            <a href="https://peers.nxthdr.dev" class="footer-link">Peers</a>
           </div>
 
           <div class="footer-section">
