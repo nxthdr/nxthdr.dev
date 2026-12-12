@@ -40,7 +40,9 @@
           @click="toggleMenu"
           :class="{ active: isMenuOpen }"
           :aria-expanded="isMenuOpen"
+          aria-controls="mobile-nav"
           aria-label="Toggle navigation menu"
+          ref="toggleBtn"
         >
           <span></span>
           <span></span>
@@ -50,7 +52,7 @@
     </div>
 
     <!-- Mobile dropdown menu -->
-    <nav class="mobile-nav" :class="{ open: isMenuOpen }">
+    <nav id="mobile-nav" class="mobile-nav" :class="{ open: isMenuOpen }" aria-label="Mobile">
       <RouterLink
         v-if="isAuthenticated"
         class="mobile-nav-link"
@@ -63,11 +65,13 @@
         to="/probing"
         @click="closeMenu"
       >Probing</RouterLink>
-      <RouterLink
+      <a
+        href="https://docs.nxthdr.dev/docs"
+        target="_blank"
+        rel="noopener"
         class="mobile-nav-link"
-        to="/docs/measurements"
         @click="closeMenu"
-      >Docs</RouterLink>
+      >Docs</a>
       <RouterLink
         class="mobile-nav-link"
         to="/about"
@@ -85,12 +89,14 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
+import { ref, onMounted, onBeforeUnmount } from 'vue';
 import { useAuth0 } from '@auth0/auth0-vue';
-import { RouterLink } from 'vue-router';
+import { RouterLink, useRouter } from 'vue-router';
 
 const { isAuthenticated, loginWithRedirect, logout } = useAuth0();
 const isMenuOpen = ref(false);
+const toggleBtn = ref<HTMLButtonElement | null>(null);
+const router = useRouter();
 const audience = import.meta.env.VITE_AUTH0_AUDIENCE;
 
 function toggleMenu() {
@@ -100,6 +106,32 @@ function toggleMenu() {
 function closeMenu() {
   isMenuOpen.value = false;
 }
+
+function onKeydown(event: KeyboardEvent) {
+  if (event.key === 'Escape' && isMenuOpen.value) {
+    closeMenu();
+    toggleBtn.value?.focus();
+  }
+}
+
+function onPointerDown(event: PointerEvent) {
+  if (!isMenuOpen.value) return;
+  const header = (event.target as HTMLElement | null)?.closest('.header');
+  if (!header) closeMenu();
+}
+
+const removeAfterEach = router.afterEach(() => closeMenu());
+
+onMounted(() => {
+  document.addEventListener('keydown', onKeydown);
+  document.addEventListener('pointerdown', onPointerDown);
+});
+
+onBeforeUnmount(() => {
+  document.removeEventListener('keydown', onKeydown);
+  document.removeEventListener('pointerdown', onPointerDown);
+  removeAfterEach();
+});
 
 function handleLogin() {
   // Include audience in login if configured

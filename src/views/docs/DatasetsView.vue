@@ -5,6 +5,7 @@
       <div class="docs-page-content">
         <h1 class="docs-title">Datasets</h1>
         <p class="docs-subtitle">Freely accessible data collected by anyone for everyone</p>
+        <DocsNav :sections="sections" />
 
     <div class="section-container">
       <p>
@@ -15,7 +16,7 @@
         <p>These datasets are made available under the <strong>Public Domain Dedication and License v1.0</strong> whose full text can be found at: <a href="http://opendatacommons.org/licenses/pddl/1.0/" target="_blank" rel="noopener">http://opendatacommons.org/licenses/pddl/1.0/</a>.</p>
       </div>
 
-      <h3>Access & Authentication</h3>
+      <h2 id="access" class="section-title">Access & Authentication</h2>
       <p>
         To access the data, use basic HTTP authentication with the following public credentials:
       </p>
@@ -29,7 +30,7 @@
         Authentication exists solely to prevent automated scraping while allowing legitimate access.
       </p>
 
-      <h3>How to Use</h3>
+      <h2 id="how-to-use" class="section-title">How to Use</h2>
       <p>
         You can query the datasets using:
       </p>
@@ -45,7 +46,7 @@
       </p>
     </div>
 
-    <h2 class="subheading">Probing Dataset</h2>
+    <h2 id="probing" class="subheading">Probing Dataset</h2>
 
     <div class="section-container">
       <p>
@@ -100,7 +101,7 @@
       </p>
     </div>
 
-    <h2 class="subheading">Peering Dataset</h2>
+    <h2 id="peering" class="subheading">Peering Dataset</h2>
 
     <div class="section-container">
       <p>
@@ -158,7 +159,7 @@
       </p>
     </div>
 
-    <h2 class="subheading">Traffic Dataset</h2>
+    <h2 id="traffic" class="subheading">Traffic Dataset</h2>
 
     <div class="section-container">
       <p>
@@ -230,6 +231,15 @@
 import CopyableCodeBlock from '@/components/CopyableCodeBlock.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import AppFooter from '@/components/AppFooter.vue';
+import DocsNav from '@/components/DocsNav.vue';
+
+const sections = [
+  { id: 'access', label: 'Access & Authentication' },
+  { id: 'how-to-use', label: 'How to Use' },
+  { id: 'probing', label: 'Probing Dataset' },
+  { id: 'peering', label: 'Peering Dataset' },
+  { id: 'traffic', label: 'Traffic Dataset' },
+];
 
 const baseUrl = import.meta.env.VITE_BASE_URL || 'https://nxthdr.dev';
 

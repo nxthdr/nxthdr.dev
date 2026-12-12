@@ -63,10 +63,32 @@ html, body {
   font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.6;
-  scroll-behavior: smooth;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Anchored targets clear the fixed header */
+[id] {
+  scroll-margin-top: calc(var(--header-height) + 1rem);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 ::selection {
@@ -116,6 +138,12 @@ html, body {
 
 .content-card {
   width: 100%;
+}
+
+/* Dashboards sit inside .content-wrapper: don't double the top padding */
+.content-wrapper > .dashboard-page-content {
+  padding-top: 0;
+  padding-bottom: 0;
 }
 
 /* Documentation and dashboard pages */
@@ -185,9 +213,28 @@ p {
   color: var(--color-text-secondary);
 }
 
+.content-wrapper p,
+.content-wrapper li,
+.docs-page-content p,
+.docs-page-content li,
+.docs-page-content .alert,
+.docs-page-content .callout {
+  max-width: 38rem; /* ~75 characters of Geist at body size */
+}
+
 strong {
   color: var(--color-text);
   font-weight: 600;
+}
+
+/* Section-level h2 that reads at h3 size (keeps the outline valid) */
+.docs-page-content h2.section-title {
+  font-size: 1.25rem;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  margin: 2rem 0 0.75rem;
+  padding-top: 0;
+  border-top: none;
 }
 
 .content-section {
@@ -197,6 +244,18 @@ strong {
 
 .content-section:last-child {
   margin-bottom: 0;
+}
+
+.docs-page-content ul:not([class]),
+.docs-page-content ol:not([class]) {
+  padding-left: 1.25rem;
+  margin: 0 0 1.2rem;
+  color: var(--color-text-secondary);
+}
+
+.docs-page-content ul:not([class]) li,
+.docs-page-content ol:not([class]) li {
+  margin-bottom: 0.4rem;
 }
 
 .values-list {
@@ -363,6 +422,12 @@ Usage examples:
   overflow-wrap: anywhere;
 }
 
+/* Darker ink keeps links AA on tinted alert fills */
+.alert a,
+.alert button.link-style {
+  color: var(--color-accent-hover);
+}
+
 .alert-info {
   background: var(--color-info-soft);
   border-color: #DCE1E6;
@@ -402,7 +467,7 @@ Usage examples:
   font-family: var(--font-mono);
   font-size: 0.75rem;
   font-weight: 400;
-  color: var(--color-accent-ink);
+  color: var(--color-accent-hover);
   background: var(--color-accent-soft);
   border-radius: 999px;
   padding: 0.15rem 0.7rem;
@@ -708,18 +773,18 @@ th {
   height: 40px;
   padding: 0 1.25rem;
   border-radius: 999px;
-  border: 0;
-  background: var(--color-heading);
-  color: var(--color-bg);
+  border: 1px solid var(--color-border-strong);
+  background: transparent;
+  color: var(--color-heading);
   font: inherit;
   font-size: 0.875rem;
   font-weight: 500;
   cursor: pointer;
-  transition: opacity 0.15s ease;
+  transition: border-color 0.15s ease;
 }
 
 .login-btn:hover {
-  opacity: 0.85;
+  border-color: var(--color-heading);
 }
 
 /* ====== Hamburger / mobile nav ====== */
@@ -798,6 +863,10 @@ th {
 
   .hamburger-btn {
     display: flex;
+  }
+
+  .login-btn {
+    height: 44px;
   }
 }
 

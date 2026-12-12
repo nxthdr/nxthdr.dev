@@ -401,7 +401,7 @@ const parseCurlCommand = (curlCommand: string) => {
   display: flex;
   justify-content: flex-end;
   padding: 0.5rem 1rem;
-  background: #1e1e1e;
+  background: var(--color-code-bg);
   border-bottom: none;
   border-radius: 8px 8px 0 0;
 }
@@ -412,60 +412,65 @@ const parseCurlCommand = (curlCommand: string) => {
 }
 
 .action-button {
-  border: none;
-  border-radius: 4px;
-  padding: 0.25rem 0.75rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 0.3rem 0.9rem;
+  font: inherit;
   font-size: 0.8rem;
   cursor: pointer;
-  transition: all 0.2s;
-  min-width: 60px;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  min-width: 64px;
+  min-height: 32px;
   font-weight: 500;
 }
 
+.action-button:focus-visible {
+  outline: 2px solid #6FCFAE;
+  outline-offset: 2px;
+}
+
+/* Run: the one filled action, white on accent ink (5.1:1) */
 .run-button {
-  background-color: #10b981;
-  color: white;
+  background-color: var(--color-accent-ink);
+  color: #FFFFFF;
 }
 
 .run-button:hover:not(:disabled) {
-  background-color: #059669;
+  background-color: var(--color-accent-hover);
+}
+
+.run-button:disabled,
+.run-button.loading {
+  background-color: #3A3D41;
+  color: #B4B8BC;
 }
 
 .run-button:disabled {
-  background-color: #6b7280;
   cursor: not-allowed;
 }
 
 .run-button.loading {
-  background-color: #6b7280;
   cursor: wait;
 }
 
-.copy-button {
-  background-color: #147D5D;
-  color: white;
-}
-
-.copy-button:hover {
-  background-color: #0F6A4F;
-}
-
-.copy-button.copied {
-  background-color: #10b981;
-  cursor: default;
-}
-
-.copy-button.copied:hover {
-  background-color: #10b981;
-}
-
+/* Copy and Clear: quiet ghost buttons on the dark code surface */
+.copy-button,
 .clear-button {
-  background-color: #6b7280;
-  color: white;
+  background-color: transparent;
+  border-color: #4A4F54;
+  color: #E6E8E6;
 }
 
+.copy-button:hover,
 .clear-button:hover {
-  background-color: #4b5563;
+  border-color: #9A9E9A;
+}
+
+.copy-button.copied,
+.copy-button.copied:hover {
+  border-color: #6FCFAE;
+  color: #6FCFAE;
+  cursor: default;
 }
 
 .action-button.small {
@@ -475,7 +480,7 @@ const parseCurlCommand = (curlCommand: string) => {
 }
 
 .code-content {
-  background: #1e1e1e;
+  background: var(--color-code-bg);
   border-radius: 0 0 8px 8px;
   border-top: none;
   color: #e6e6e6;
@@ -487,7 +492,7 @@ const parseCurlCommand = (curlCommand: string) => {
   padding: 1rem;
   background: none;
   border: none;
-  font-family: 'Fira Code', 'Fira Mono', 'Menlo', 'Monaco', 'Consolas', 'Courier New', monospace;
+  font-family: var(--font-mono);
   font-size: 0.9rem;
   line-height: 1.5;
   overflow-x: auto;
@@ -497,8 +502,8 @@ const parseCurlCommand = (curlCommand: string) => {
 }
 
 .output-section {
-  border-top: 1px solid #374151;
-  background: #1e1e1e;
+  border-top: 1px solid #2E3135;
+  background: var(--color-code-bg);
   border-radius: 0 0 8px 8px;
 }
 
@@ -508,19 +513,19 @@ const parseCurlCommand = (curlCommand: string) => {
   align-items: center;
   padding: 0.5rem 1rem;
   background: #26292C;
-  border-bottom: 1px solid #374151;
+  border-bottom: 1px solid #2E3135;
 }
 
 .output-title {
   font-weight: 600;
-  color: #d1d5db;
+  color: #B4B8BC;
   font-size: 0.9rem;
 }
 
 .output-content {
   margin: 0;
   padding: 1rem;
-  font-family: 'Fira Code', 'Fira Mono', 'Menlo', 'Monaco', 'Consolas', 'Courier New', monospace;
+  font-family: var(--font-mono);
   font-size: 0.85rem;
   line-height: 1.5;
   overflow-x: auto;
@@ -528,21 +533,17 @@ const parseCurlCommand = (curlCommand: string) => {
   white-space: pre;
   word-break: normal;
   max-height: 400px;
-  background: #1e1e1e;
+  background: var(--color-code-bg);
   color: #e6e6e6;
 }
 
-.output-content.success {
-  border-left: 4px solid #10b981;
-}
-
 .output-content.error {
-  border-left: 4px solid #ef4444;
+  color: #F2B8B2;
 }
 
 /* CSV table styling - consistent with dark theme */
 .csv-container {
-  background: #1e1e1e;
+  background: var(--color-code-bg);
   overflow-x: auto;
   overflow-y: auto;
   max-height: 400px;
@@ -553,12 +554,12 @@ const parseCurlCommand = (curlCommand: string) => {
   border-collapse: collapse;
   font-size: 0.85rem;
   margin: 0;
-  background: #1e1e1e;
+  background: var(--color-code-bg);
   color: #e6e6e6;
-  font-family: 'Fira Code', 'Fira Mono', 'Menlo', 'Monaco', 'Consolas', 'Courier New', monospace;
+  font-family: var(--font-mono);
 }
 .csv-table th, .csv-table td {
-  border-bottom: 1px solid #374151;
+  border-bottom: 1px solid #2E3135;
   padding: 0.75rem 1rem;
   text-align: left;
   vertical-align: top;
@@ -566,20 +567,20 @@ const parseCurlCommand = (curlCommand: string) => {
 .csv-table th {
   background: #262626;
   font-weight: 600;
-  color: #d1d5db;
+  color: #B4B8BC;
   font-size: 0.8rem;
   letter-spacing: 0.025em;
   border-bottom: 2px solid #4b5563;
 }
 .csv-table td {
-  background: #1e1e1e;
+  background: var(--color-code-bg);
   color: #e6e6e6;
 }
 .csv-table tr:nth-child(even) td {
   background: #262626;
 }
 .csv-table tr:hover td {
-  background: #374151;
+  background: #2E3135;
 }
 
 

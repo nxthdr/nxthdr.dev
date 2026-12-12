@@ -437,11 +437,13 @@ const error = ref<string | null>(null);
   background-color: var(--color-accent-ink);
   color: white;
   border: none;
-  padding: 8px 16px;
-  border-radius: 4px;
+  min-height: 40px;
+  padding: 0 1.25rem;
+  border-radius: 999px;
   cursor: pointer;
-  font-weight: 600;
-  transition: background-color 0.3s;
+  font: inherit;
+  font-weight: 500;
+  transition: background-color 0.15s ease;
 }
 
 .retry-button:hover {
@@ -484,12 +486,22 @@ const error = ref<string | null>(null);
 }
 
 /* Token display styles */
+/* Sections are separated by a hairline, not boxed */
 .auth-status {
-  background-color: var(--color-surface);
-  border-radius: 8px;
-  padding: 1.5rem;
-  margin-bottom: 2rem;
-  border: 1px solid var(--color-border);
+  padding: 2.5rem 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.section-container {
+  margin: 0;
+}
+
+/* Agents heading carries the same hairline rhythm as the other sections */
+.section-container > h2 {
+  margin: 0 0 1.25rem;
+  padding-top: 2.5rem;
+  font-size: 1.375rem;
+  letter-spacing: -0.02em;
 }
 
 .auth-status h3, .auth-status h2 {
@@ -520,18 +532,29 @@ const error = ref<string | null>(null);
 }
 
 .token-label {
-  font-weight: 600;
-  margin-bottom: 0.25rem;
-  color: var(--color-text);
+  font-size: 0.875rem;
+  font-weight: 400;
+  margin-bottom: 0.35rem;
+  color: var(--color-text-muted);
 }
 
+/* The token is a field you copy from: one bordered box */
 .token-display {
   display: flex;
   align-items: center;
-  background-color: var(--color-surface-sunken);
-  border-radius: 4px;
-  padding: 0.5rem 0.75rem;
+  gap: 0.75rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 0.4rem 0.4rem 0.4rem 1rem;
   overflow: hidden;
+}
+
+/* Credit figures are plain numbers, not fields */
+.token-info-item .token-display {
+  background: none;
+  border: none;
+  padding: 0;
 }
 
 .token-text {
@@ -543,30 +566,36 @@ const error = ref<string | null>(null);
   color: var(--color-accent-ink);
 }
 
-.token-text .credit-value {
-  font-size: 1.2rem;
-  font-weight: 600;
-  font-family: inherit;
-  color: var(--color-text);
+.token-text.credit-value {
+  font-size: 2rem;
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-heading);
 }
 
 .token-help {
-  font-size: 0.85rem;
+  font-size: 0.9375rem;
   color: var(--color-text-muted);
-  margin-top: 0.5rem;
+  max-width: 38rem;
+  margin: 0.5rem 0 0;
 }
 
 .copy-button {
   background-color: var(--color-accent-ink);
   color: white;
   border: none;
-  border-radius: 4px;
-  padding: 0.25rem 0.75rem;
-  margin-left: 0.5rem;
-  font-size: 0.8rem;
+  border-radius: 999px;
+  height: 36px;
+  padding: 0 1rem;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
   cursor: pointer;
-  transition: background-color 0.2s;
-  min-width: 60px;
+  transition: background-color 0.15s ease;
+  min-width: 72px;
+  flex-shrink: 0;
 }
 
 .copy-button:hover {
@@ -604,16 +633,16 @@ const error = ref<string | null>(null);
 }
 
 .usage-bar {
-  height: 10px;
-  background-color: var(--color-surface-sunken);
-  border-radius: 5px;
+  height: 6px;
+  background-color: var(--color-border);
+  border-radius: 999px;
   overflow: hidden;
 }
 
 .usage-bar-fill {
   height: 100%;
   background-color: var(--color-accent);
-  border-radius: 5px 0 0 5px;
+  border-radius: 999px;
   transition: width 0.3s ease;
 }
 

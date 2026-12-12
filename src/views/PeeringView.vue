@@ -109,13 +109,27 @@
                         </button>
                       </div>
                     </div>
+                    <div v-if="confirmingPrefix === lease.prefix" class="revoke-confirm" role="group" :aria-label="`Confirm revoking ${lease.prefix}`">
+                      <span class="revoke-confirm-text">Revoke this prefix?</span>
+                      <button
+                        class="confirm-revoke-button"
+                        @click="revokeLease(lease.prefix)"
+                        :disabled="revokingPrefix === lease.prefix"
+                      >{{ revokingPrefix === lease.prefix ? 'Revoking…' : 'Revoke' }}</button>
+                      <button
+                        class="cancel-revoke-button"
+                        @click="confirmingPrefix = null"
+                        :disabled="revokingPrefix === lease.prefix"
+                      >Cancel</button>
+                    </div>
                     <button
+                      v-else
                       class="delete-button"
-                      @click="revokeLease(lease.prefix)"
-                      :disabled="revokingPrefix === lease.prefix"
+                      @click="confirmingPrefix = lease.prefix"
+                      :aria-label="`Revoke lease ${lease.prefix}`"
                       title="Revoke lease"
                     >
-                      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M3 6h18"></path>
                         <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
                         <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
@@ -189,6 +203,7 @@ const selectedDuration = ref(4); // Default to 4 hours
 const requestingPrefix = ref(false);
 const prefixError = ref<string | null>(null);
 const revokingPrefix = ref<string | null>(null); // Track which prefix is being revoked
+const confirmingPrefix = ref<string | null>(null); // Prefix awaiting revoke confirmation
 const togglingRpki = ref<string | null>(null); // Track which prefix RPKI is being toggled
 
 interface UserInfo {
@@ -324,6 +339,7 @@ const revokeLease = async (prefix: string) => {
       'Unable to revoke prefix. Please try again later.';
   } finally {
     revokingPrefix.value = null;
+    confirmingPrefix.value = null;
   }
 };
 
@@ -421,11 +437,13 @@ onMounted(() => {
   background-color: var(--color-accent-ink);
   color: white;
   border: none;
-  padding: 8px 16px;
-  border-radius: 4px;
+  min-height: 40px;
+  padding: 0 1.25rem;
+  border-radius: 999px;
   cursor: pointer;
-  font-weight: 600;
-  transition: background-color 0.3s;
+  font: inherit;
+  font-weight: 500;
+  transition: background-color 0.15s ease;
 }
 
 .retry-button:hover {
@@ -439,20 +457,19 @@ onMounted(() => {
 }
 
 /* ASN Section */
+/* Sections are separated by a hairline, not boxed */
 .section-container {
-  background-color: var(--color-surface);
-  border-radius: 8px;
-  padding: 1.5rem;
-  margin-bottom: 2rem;
-  border: 1px solid var(--color-border);
+  margin: 0;
+  padding: 2.5rem 0;
+  border-top: 1px solid var(--color-border);
 }
 
 .section-container h2 {
-  margin-top: 0;
+  margin: 0 0 1.25rem;
   padding-top: 0;
   border-top: none;
-  margin-bottom: 1rem;
-  font-size: 1.2rem;
+  font-size: 1.375rem;
+  letter-spacing: -0.02em;
   color: var(--color-heading);
 }
 
@@ -464,28 +481,28 @@ onMounted(() => {
 
 .asn-display {
   display: flex;
-  align-items: center;
-  gap: 1rem;
-  background-color: var(--color-surface-sunken);
-  border-radius: 4px;
-  padding: 1rem;
+  flex-direction: column;
+  gap: 0.25rem;
 }
 
 .asn-label {
-  font-weight: 600;
-  color: var(--color-text);
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
 }
 
 .asn-value {
   font-family: var(--font-mono);
-  font-size: 1.5rem;
-  font-weight: 600;
+  font-size: 2rem;
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: -0.02em;
   color: var(--color-accent-ink);
 }
 
 .info-help {
-  font-size: 0.85rem;
+  font-size: 0.9375rem;
   color: var(--color-text-muted);
+  max-width: 38rem;
   margin: 0;
 }
 
@@ -505,12 +522,14 @@ onMounted(() => {
   background-color: var(--color-accent-ink);
   color: white;
   border: none;
-  padding: 10px 20px;
-  border-radius: 4px;
+  height: 44px;
+  padding: 0 1.5rem;
+  border-radius: 999px;
   cursor: pointer;
-  font-weight: 600;
+  font: inherit;
+  font-weight: 500;
   font-size: 1rem;
-  transition: background-color 0.3s;
+  transition: background-color 0.15s ease;
   align-self: flex-start;
 }
 
@@ -529,26 +548,26 @@ onMounted(() => {
 }
 
 .active-leases {
-  margin-bottom: 2rem;
+  margin: 2rem 0 0;
 }
 
 .active-leases h3 {
   font-size: 1rem;
-  margin-bottom: 1rem;
+  margin: 0 0 0.75rem;
   color: var(--color-heading);
 }
 
 .leases-list {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 0.75rem;
 }
 
 .lease-item {
-  background-color: var(--color-surface-sunken);
-  border: 1px solid var(--color-border-strong);
-  border-radius: 6px;
-  padding: 1rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
@@ -575,9 +594,8 @@ onMounted(() => {
   font-family: var(--font-mono);
   font-size: 1.1rem;
   color: var(--color-accent-ink);
-  background-color: var(--color-surface-sunken);
-  padding: 0.25rem 0.5rem;
-  border-radius: 4px;
+  background: none;
+  padding: 0;
 }
 
 .lease-times {
@@ -601,12 +619,12 @@ onMounted(() => {
 }
 
 .request-prefix-form {
-  margin-top: 1.5rem;
+  margin-top: 2rem;
 }
 
 .request-prefix-form h3 {
   font-size: 1rem;
-  margin-bottom: 1rem;
+  margin: 0 0 1rem;
   color: var(--color-heading);
 }
 
@@ -617,17 +635,20 @@ onMounted(() => {
 .form-group label {
   display: block;
   margin-bottom: 0.5rem;
-  font-weight: 600;
-  color: var(--color-text);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
 }
 
 .duration-select {
   width: 100%;
   max-width: 300px;
-  padding: 0.5rem;
-  background-color: var(--color-surface-sunken);
+  height: 44px;
+  padding: 0 0.75rem;
+  background-color: var(--color-surface);
   border: 1px solid var(--color-border-strong);
-  border-radius: 4px;
+  border-radius: 10px;
+  font-family: inherit;
   color: var(--color-text);
   font-size: 1rem;
   cursor: pointer;
@@ -736,8 +757,10 @@ onMounted(() => {
 .delete-button {
   background-color: transparent;
   border: 1px solid var(--color-danger-border);
-  border-radius: 4px;
-  padding: 0.5rem;
+  border-radius: 999px;
+  width: 40px;
+  height: 40px;
+  padding: 0;
   cursor: pointer;
   color: var(--color-danger);
   display: flex;
@@ -759,5 +782,56 @@ onMounted(() => {
 
 .delete-button svg {
   display: block;
+}
+
+.revoke-confirm {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.revoke-confirm-text {
+  font-size: 0.875rem;
+  color: var(--color-text);
+}
+
+.confirm-revoke-button,
+.cancel-revoke-button {
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  min-height: 36px;
+  padding: 0 0.9rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.confirm-revoke-button {
+  background: var(--color-danger);
+  border: 1px solid var(--color-danger);
+  color: #FFFFFF;
+}
+
+.confirm-revoke-button:hover:not(:disabled) {
+  background: #912018;
+}
+
+.cancel-revoke-button {
+  background: transparent;
+  border: 1px solid var(--color-border-strong);
+  color: var(--color-text);
+}
+
+.cancel-revoke-button:hover:not(:disabled) {
+  border-color: var(--color-text);
+}
+
+.confirm-revoke-button:disabled,
+.cancel-revoke-button:disabled {
+  opacity: 0.6;
+  cursor: wait;
 }
 </style>

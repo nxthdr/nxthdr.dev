@@ -27,6 +27,7 @@
             <span class="flow-name">Your lab or laptop</span>
             <span class="flow-desc">peerlab · API</span>
           </div>
+          <span class="visually-hidden">connects to the nxthdr network through BGP sessions and probe requests, which</span>
           <div class="flow-link" aria-hidden="true">
             <span>BGP sessions</span>
             <span class="flow-line"></span>
@@ -37,6 +38,7 @@
             <span class="flow-name">nxthdr network</span>
             <span class="flow-desc">IXP routers · probing servers</span>
           </div>
+          <span class="visually-hidden">sends announcements and probes to</span>
           <div class="flow-link" aria-hidden="true">
             <span>announcements</span>
             <span class="flow-line"></span>
@@ -264,7 +266,8 @@ p {
 
 .hero-title {
   margin: 0;
-  max-width: 1000px;
+  max-width: 1100px;
+  text-wrap: balance;
   font-size: clamp(2.75rem, 7vw, 5.75rem);
   line-height: 0.98;
   letter-spacing: -0.045em;
@@ -303,9 +306,16 @@ p {
   border-radius: 20px;
   padding: 2.5rem;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
-  gap: 1rem;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
   align-items: stretch;
+}
+
+@media (min-width: 900px) {
+  .flow {
+    grid-template-columns: minmax(0, 1fr) minmax(120px, 0.7fr) minmax(0, 1fr) minmax(120px, 0.7fr) minmax(0, 1fr);
+    gap: 1rem;
+  }
 }
 
 .flow-node {
@@ -361,6 +371,34 @@ p {
   background: var(--color-accent);
 }
 
+/* Stacked: the link runs downward between nodes, labels either side */
+@media (max-width: 899px) {
+  .flow {
+    padding: 1.5rem;
+  }
+
+  .flow-link {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    column-gap: 1rem;
+    padding: 0.25rem 0;
+  }
+
+  .flow-link > span:first-child {
+    justify-self: end;
+  }
+
+  .flow-link > span:last-child {
+    justify-self: start;
+  }
+
+  .flow-line {
+    width: 1px;
+    height: 32px;
+  }
+}
+
 /* Section headings */
 .section-head {
   display: flex;
@@ -371,6 +409,7 @@ p {
 }
 
 .section-heading {
+  text-wrap: balance;
   font-size: clamp(2rem, 4vw, 2.75rem);
   line-height: 1.05;
   letter-spacing: -0.03em;
