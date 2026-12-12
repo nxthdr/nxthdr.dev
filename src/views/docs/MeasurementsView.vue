@@ -5,6 +5,7 @@
       <div class="docs-page-content">
         <h1 class="docs-title">Measurements</h1>
         <p class="docs-subtitle">High-performance Internet measurements platform</p>
+        <DocsNav :sections="sections" />
 
         <div class="section-container">
           <p>
@@ -41,7 +42,7 @@
             You can use the <a href="https://docs.nxthdr.dev/docs/tools/cli/" target="_blank" rel="noopener">nxthdr CLI</a> as a simpler alternative, or interact directly with the API using <code>curl</code> or <code>httpie</code> as shown below.
           </p>
 
-          <h3 class="section-title">Check your available agents</h3>
+          <h3 id="agents" class="section-title">Check your available agents</h3>
           <p>
             Before sending probes, you need to know which agents are available to you and their corresponding source IP prefixes.
             Each user is allocated a /80 IPv6 source prefix for each agent, and you can query your available prefixes with this request:
@@ -63,7 +64,7 @@
         You'll need to use one of these agent IDs and an IP address from your allocated prefix when sending probes.
       </p>
 
-      <h3 class="section-title">Understanding probes</h3>
+      <h3 id="probes" class="section-title">Understanding probes</h3>
       <p>
         A <strong>probe</strong> is a network packet sent from a measurement agent to a target destination to test connectivity, measure latency, or trace network paths.
         Saimiris follows the <a href="https://dioptra-io.github.io/caracal/usage/" target="_blank" rel="noopener">Caracal probe specification</a>, which defines a standardized format for network measurement probes.
@@ -82,7 +83,7 @@
         <li><strong>protocol</strong>: The protocol type, which can be <code>icmpv6</code>, or <code>udp</code></li>
       </ul>
 
-      <h3 class="section-title">Send your first probes</h3>
+      <h3 id="send" class="section-title">Send your first probes</h3>
       <p>
         Let's send some probes to see the system in action.
         You can check the available agents and their IP addresses on your <router-link to="/dashboard">dashboard</router-link>.
@@ -110,7 +111,7 @@
         The measurement ID will be included in the response, which you can use to check the status of your measurement.
       </p>
 
-      <h3 class="section-title">Check measurement status</h3>
+      <h3 id="status" class="section-title">Check measurement status</h3>
       <p>
         Before retrieving the actual measurement results, you can check the status of your measurement using the measurement ID returned from the previous command.
         <span v-if="!measurementId">After running the probe command above, the measurement ID will be automatically extracted and used in this command.</span>
@@ -131,7 +132,7 @@
         The status endpoint will show you whether your measurement has been completed and is ready for data retrieval.
       </p>
 
-      <h3 class="section-title">Retrieve measurement results</h3>
+      <h3 id="results" class="section-title">Retrieve measurement results</h3>
       <div class="alert alert-warning">
         <strong>Important note</strong> All measurements data collected by Saimiris is made freely available for everyone, without registration.
         However, there is no way to know which user sent which probes since we don't store any user identifiers with the measurement results.
@@ -169,6 +170,15 @@
 import { ref, computed, onMounted } from 'vue';
 import { useAuth0 } from '@auth0/auth0-vue';
 import { createApiClient } from '@/utils/api';
+import DocsNav from '@/components/DocsNav.vue';
+
+const sections = [
+  { id: 'agents', label: 'Check your available agents' },
+  { id: 'probes', label: 'Understanding probes' },
+  { id: 'send', label: 'Send your first probes' },
+  { id: 'status', label: 'Check measurement status' },
+  { id: 'results', label: 'Retrieve measurement results' },
+];
 import CopyableCodeBlock from '@/components/CopyableCodeBlock.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import AppFooter from '@/components/AppFooter.vue';

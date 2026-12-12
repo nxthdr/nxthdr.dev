@@ -150,6 +150,23 @@ const currentYear = computed(() => new Date().getFullYear());
   gap: 1.25rem;
 }
 
+@media (max-width: 768px) {
+  .footer-section {
+    gap: 0;
+  }
+
+  .footer-link,
+  .footer-legal-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .footer-legal-links {
+    gap: 1.5rem;
+  }
+}
+
 @media (max-width: 640px) {
   .footer-links {
     gap: 2.5rem;
